@@ -1,0 +1,10 @@
+wandb
+.vscode
+template.sh
+
+*.pyc
+__pycache__/
+.idea/
+runs/
+logs/
+/uncertain_sigma10_xd.txt
