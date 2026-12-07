@@ -2,7 +2,7 @@
 
 Official PyTorch implementation of **DEAL: Deep Evidential Audio-Visual Learning for Weakly Supervised Video Anomaly Detection**, published at the 34th ACM International Conference on Multimedia (ACM MM 2026).
 
-Hao Zhou, Fan Zhou, Linxuan Han, Junheng Zhong, and Ge Lin. [Read the paper on ACM Digital Library](https://doi.org/10.1145/3767308.3836181).
+[Read the paper on ACM Digital Library](https://doi.org/10.1145/3767308.3836181).
 
 DEAL learns to localize anomalous events in video from video-level labels. It uses a state-space model to align audio and visual features, estimates uncertainty in each modality to weight their contributions, and trains the two branches jointly. This release contains the model, loss functions, and training and evaluation scripts for XD-Violence.
 
@@ -42,12 +42,12 @@ XD-Violence/
 
 Prepare four newline-delimited path lists under `list/`: `XD_Train.list` and `XD_Test.list` for RGB, and `XD_Ad_Train.list` and `XD_Ad_Test.list` for audio. Use paths relative to the feature root. List the five crops of each video consecutively, in crop order 0–4. Put the 1,905 abnormal training videos first, followed by the normal training videos. Supply frame-level binary test labels in test-video order as `list/gt.npy`. The loader pairs each group of five consecutive visual crops with one audio sequence. Evaluation uses 4,000 visual sequences from 800 test videos and reads the corresponding frame labels from `list/gt.npy`.
 
-## Evaluate a trained checkpoint
+## Evaluate the released checkpoint
 
-Run the commands from the repository root so the scripts can find the manifests and labels. Set the example paths to your feature directory and trained checkpoint.
+Run this command from the repository root after preparing the features, manifests, and labels. Replace `/path/to/XD-Violence` with your feature directory. [Download the trained checkpoint](https://raw.githubusercontent.com/ibliever/DEAL-WVAD/main/ckpts/xd_best_8569.pkl).
 
 ```bash
-python infer.py --root_dir /path/to/XD-Violence --model_path /path/to/trained_checkpoint.pkl
+python infer.py --root_dir /path/to/XD-Violence --model_path ckpts/xd_best_8569.pkl
 ```
 
 The script averages scores across five crops and assigns each segment score to 16 frames. It prints frame-level ROC AUC and AP as percentages. The implementation computes AP as the trapezoidal area under the precision–recall curve.
@@ -66,12 +66,22 @@ Training evaluates every five steps by default. It saves the checkpoint with the
 ## Citation
 
 ```bibtex
-@inproceedings{zhou2026deal,
-  author    = {Hao Zhou and Fan Zhou and Linxuan Han and Junheng Zhong and Ge Lin},
-  title     = {{DEAL}: Deep Evidential Audio-Visual Learning for Weakly Supervised Video Anomaly Detection},
+@inproceedings{10.1145/3767308.3836181,
+  author = {Zhou, Hao and Zhou, Fan and Han, Linxuan and Zhong, Junheng and Lin, Ge},
+  title = {DEAL: Deep Evidential Audio-Visual Learning for Weakly Supervised Video Anomaly Detection},
+  year = {2026},
+  isbn = {9798400722134},
+  publisher = {Association for Computing Machinery},
+  address = {New York, NY, USA},
+  url = {https://doi.org/10.1145/3767308.3836181},
+  doi = {10.1145/3767308.3836181},
+  abstract = {Weakly Supervised Video Anomaly Detection (WS-VAD) increasingly relies on audio-visual integration to resolve visual ambiguities. However, real-world surveillance suffers from inherent temporal asynchrony and noise-induced modality corruption. Existing methods often fail to explicitly measure modality reliability, leading to a blind fusion of compromised data that inevitably degrades detection performance. To address these intertwined challenges, we propose the Deep Evidential Audio-Visual Learning (DEAL) framework. First, a State Space Model-based Feature Extraction and Alignment (FEA) module employs a novel cross-modal parameter exchange strategy to dynamically resolve temporal misalignment. Second, a Bi-Branch Deep-Evidential Fuser (BDF) utilizes Evidential Neural Networks to quantify epistemic uncertainty, enabling adaptive feature re-weighting. Finally, a Joint-Modal Mutual Learning (JML) strategy is integrated to optimize feature manifolds and calibrate model overconfidence. Extensive experiments on the challenging XD-Violence dataset demonstrate that DEAL effectively suppresses misleading noise and achieves robust semantic alignment without explicit timestamp supervision. By systematically eradicating blind fusion through explicit uncertainty modeling, DEAL significantly outperforms state-of-the-art methods, providing a highly robust and unified paradigm for real-world multimodal anomaly detection.},
   booktitle = {Proceedings of the 34th ACM International Conference on Multimedia},
-  year      = {2026},
-  doi       = {10.1145/3767308.3836181}
+  pages = {15861–15870},
+  numpages = {10},
+  keywords = {video anomaly detection, audio-visual learning, evidential deep learning, uncertainty estimation},
+  location = {Rio de Janeiro, Brazil},
+  series = {MM '26}
 }
 ```
 
